@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Titanic Survival | ML Model Explorer</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#17243a;--text:#edf3ff;--muted:#9aabc4;--line:#263650;--cyan:#54d6d0;--blue:#7ca7ff;--gold:#f2c879;--red:#ff8b8b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#1b3150 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:32px 22px 60px}.top{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:28px}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700}.tag{border:1px solid #35506e;border-radius:30px;padding:7px 12px;color:var(--muted);font-size:12px}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;margin:10px 0 12px;letter-spacing:-1.7px}.sub{color:var(--muted);max-width:760px;margin:0}.hero{padding:28px 0 30px}.grid{display:grid;gap:16px}.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0 22px}.card{background:linear-gradient(145deg,var(--panel),#101a2b);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 12px 30px #0002}.kpi-label{color:var(--muted);font-size:12px}.kpi{font-size:30px;font-weight:750;letter-spacing:-1px;margin-top:5px}.kpi-note{font-size:12px;color:var(--cyan);margin-top:3px}.two{grid-template-columns:1.15fr .85fr}.section-title{font-size:18px;margin:0 0 5px}.section-sub{color:var(--muted);font-size:12px;margin:0 0 18px}.chart{display:flex;flex-direction:column;gap:14px}.barrow{display:grid;grid-template-columns:170px 1fr 55px;gap:12px;align-items:center;font-size:13px}.track{height:12px;background:#26354b;border-radius:20px;overflow:hidden}.fill{height:100%;border-radius:20px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .3s}.barrow button{background:none;border:0;color:var(--text);text-align:left;padding:0;cursor:pointer;font:inherit}.barrow button:hover{color:var(--cyan)}.value{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+select{background:#0d1728;border:1px solid #344965;color:var(--text);padding:10px 12px;border-radius:9px;min-width:190px}.headrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.matrix{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:360px}.cell{padding:18px 12px;text-align:center;border-radius:10px;background:var(--panel2);border:1px solid var(--line)}.cell strong{display:block;font-size:25px}.cell small{color:var(--muted)}.legend{font-size:12px;color:var(--muted);margin-top:10px}.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#18363b;color:var(--cyan);font-size:11px;margin-right:5px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.step{background:var(--panel2);border:1px solid var(--line);padding:14px;border-radius:12px}.step b{display:block;margin-bottom:4px}.step span{font-size:12px;color:var(--muted)}.note{color:var(--muted);font-size:12px;margin-top:15px}.footer{border-top:1px solid var(--line);margin-top:22px;padding-top:18px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}a{color:var(--cyan);text-decoration:none}
+@media(max-width:850px){.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.wrap{padding:22px 14px}.kpi{font-size:25px}.barrow{grid-template-columns:115px 1fr 48px;gap:8px;font-size:11px}.steps{grid-template-columns:1fr 1fr}.card{padding:16px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="eyebrow">Machine Learning Portfolio Project</div><div class="tag">Interactive model dashboard</div></header>
+<section class="hero"><div class="eyebrow">Titanic · Classification</div><h1>Who survived?<br><span style="color:var(--cyan)">A machine learning exploration.</span></h1>
+<p class="sub">An interactive summary of five classification models trained to predict passenger survival using the Titanic dataset. Explore model accuracy and the confusion matrix from the notebook's held-out test set.</p></section>
+<section class="grid kpis">
+<div class="card"><div class="kpi-label">Records after cleaning</div><div class="kpi">889</div><div class="kpi-note">Titanic dataset rows</div></div>
+<div class="card"><div class="kpi-label">Input features</div><div class="kpi">8</div><div class="kpi-note">Predictor columns</div></div>
+<div class="card"><div class="kpi-label">Training / test split</div><div class="kpi">80 / 20</div><div class="kpi-note">711 train · 178 test</div></div>
+<div class="card"><div class="kpi-label">Best test accuracy</div><div class="kpi">81.46%</div><div class="kpi-note">Support Vector Machine</div></div>
+</section>
+<section class="grid two">
+<div class="card"><div class="headrow"><div><h2 class="section-title">Model accuracy comparison</h2><p class="section-sub">Select a model to inspect its confusion matrix.</p></div><span class="pill">Test set · 178 rows</span></div><div id="bars" class="chart"></div><p class="note">Accuracy values are taken from the executed notebook outputs. They represent one train/test split (random_state=42), not cross-validation results.</p></div>
+<div class="card"><div class="headrow"><div><h2 class="section-title">Confusion matrix</h2><p class="section-sub">Actual labels in rows · predicted labels in columns.</p></div><select id="modelSelect" aria-label="Choose model"></select></div><div class="matrix" id="matrix"></div><div class="legend">Top-left: correctly predicted non-survivors · bottom-right: correctly predicted survivors.</div><p class="note" id="modelSummary"></p></div>
+</section>
+<section class="card" style="margin-top:16px"><h2 class="section-title">Project workflow</h2><p class="section-sub">Key steps implemented in the notebook.</p><div class="steps">
+<div class="step"><b>01 · Data preparation</b><span>Loaded seaborn Titanic data, removed rows with missing embarkation values and dropped unused columns.</span></div>
+<div class="step"><b>02 · Preprocessing</b><span>Filled missing age values with the mean and label-encoded sex and embarkation.</span></div>
+<div class="step"><b>03 · Model training</b><span>Train/test split followed by Logistic Regression, KNN, Gaussian Naive Bayes, Decision Tree and SVM.</span></div>
+<div class="step"><b>04 · Evaluation</b><span>Compared accuracy, confusion matrices and classification reports.</span></div>
+</div><p class="note">Implementation note: the notebook uses StandardScaler for KNN, Decision Tree and SVM. The dashboard reports the notebook's recorded outputs without retraining models.</p></section>
+<footer class="footer"><span>Built by Hari Krishan · Python · Pandas · Scikit-learn</span><span>Portfolio visualization · Titanic Survival Prediction</span></footer>
+</main>
+<script>
+const models=[
+{name:"Logistic Regression",accuracy:80.34,cm:[[90,19],[16,53]],precision:.74,recall:.77,f1:.75},
+{name:"K-Nearest Neighbors",accuracy:79.21,cm:[[89,20],[17,52]],precision:.72,recall:.75,f1:.74},
+{name:"Gaussian Naive Bayes",accuracy:77.53,cm:[[84,25],[15,54]],precision:.68,recall:.78,f1:.73},
+{name:"Decision Tree",accuracy:80.34,cm:[[90,19],[16,53]],precision:.74,recall:.77,f1:.75},
+{name:"Support Vector Machine",accuracy:81.46,cm:[[91,18],[15,54]],precision:.75,recall:.78,f1:.77}
+];
+const bars=document.getElementById('bars'),sel=document.getElementById('modelSelect');
+models.forEach((m,i)=>{const row=document.createElement('div');row.className='barrow';row.innerHTML=`<button type="button" aria-label="Inspect ${m.name}">${m.name}</button><div class="track"><div class="fill" style="width:${m.accuracy}%"></div></div><div class="value">${m.accuracy.toFixed(2)}%</div>`;row.querySelector('button').addEventListener('click',()=>{sel.value=i;render(i)});bars.appendChild(row);const op=document.createElement('option');op.value=i;op.textContent=m.name;sel.appendChild(op)});
+function render(i){const m=models[i],labels=['True Negative','False Positive','False Negative','True Positive'],vals=m.cm.flat();document.getElementById('matrix').innerHTML=vals.map((v,j)=>`<div class="cell"><strong>${v}</strong><small>${labels[j]}</small></div>`).join('');document.getElementById('modelSummary').textContent=`${m.name}: precision ${m.precision.toFixed(2)}, recall ${m.recall.toFixed(2)} and F1-score ${m.f1.toFixed(2)} for the survivor class (class 1).`;}
+sel.addEventListener('change',e=>render(Number(e.target.value)));render(4);
+</script></body></html>
